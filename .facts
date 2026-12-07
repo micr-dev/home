@@ -43,12 +43,12 @@
 - label: the landing page primary navigation excludes CV and resume links
   command: ! grep -R -I -i -E 'cv|resume|curriculum' src/data/site.ts src/components public
   tags: [spec, implemented]
-- label: the English landing page links to projects, temporary skills, and ai
-  command: grep -Fq '{ label: "projects", href: "https://projects.micr.dev" }' src/data/site.ts && grep -Fq '{ label: "skills", href: "https://wip.micr.dev" }' src/data/site.ts && grep -Fq '{ label: "ai", href: "https://ai.micr.dev" }' src/data/site.ts
-  tags: [spec, implemented]
-- label: the Spanish landing page links to proyectos, temporary skills, and ia
-  command: grep -Fq '{ label: "proyectos", href: "https://proyectos.micr.dev" }' src/data/site.ts && grep -Fq '{ label: "skills", href: "https://wip.micr.dev" }' src/data/site.ts && grep -Fq '{ label: "ia", href: "https://ai.micr.dev" }' src/data/site.ts
-  tags: [spec, implemented]
+- label: English primary navigation links to projects, the skill tree, the skills repository, and the AI stack
+  command: node --input-type=module -e "import assert from 'node:assert/strict'; import {content} from './src/data/site.ts'; const {nav} = content.en; assert.deepEqual(nav.slice(0, 3), [{label:'projects',href:'https://projects.micr.dev'},{label:'tree',href:'https://tree.micr.dev'},{label:'skills',href:'https://github.com/Microck/skills'}]); assert.equal(nav.find(item=>item.label==='ai').children.find(link=>link.label==='stack').href,'https://ai.micr.dev');"
+  tags: [spec, tree-navigation, implemented]
+- label: Spanish primary navigation links to projects, the skill tree, the skills repository, and the AI stack
+  command: node --input-type=module -e "import assert from 'node:assert/strict'; import {content} from './src/data/site.ts'; const {nav} = content.es; assert.deepEqual(nav.slice(0, 3), [{label:'proyectos',href:'https://proyectos.micr.dev'},{label:'tree',href:'https://tree.micr.dev'},{label:'skills',href:'https://github.com/Microck/skills'}]); assert.equal(nav.find(item=>item.label==='ia').children.find(link=>link.label==='stack').href,'https://ai.micr.dev');"
+  tags: [spec, tree-navigation, implemented]
 - label: the Spanish landing page localizes about, keebs, and room as sobre mi, teclados, and espacio
   command: grep -Fq '{ label: "sobre mi", href: "https://about.micr.dev" }' src/data/site.ts && grep -Fq '{ label: "teclados", href: "https://microkeebs.micr.dev" }' src/data/site.ts && grep -Fq '{ label: "espacio", href: "https://room.micr.dev" }' src/data/site.ts
   tags: [spec, implemented]

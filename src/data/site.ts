@@ -56,7 +56,8 @@ export const content: Record<Locale, LocaleContent> = {
     subtitle: "creando herramientas para agentes de IA y desarrolladores.",
     nav: [
       { label: "proyectos", href: "https://proyectos.micr.dev" },
-      { label: "skills", href: "https://skills.micr.dev" },
+      { label: "tree", href: "https://tree.micr.dev" },
+      { label: "skills", href: "https://github.com/Microck/skills" },
       {
         label: "ia",
         children: [
@@ -97,7 +98,8 @@ export const content: Record<Locale, LocaleContent> = {
     subtitle: "building tools for AI agents and developers.",
     nav: [
       { label: "projects", href: "https://projects.micr.dev" },
-      { label: "skills", href: "https://skills.micr.dev" },
+      { label: "tree", href: "https://tree.micr.dev" },
+      { label: "skills", href: "https://github.com/Microck/skills" },
       {
         label: "ai",
         children: [

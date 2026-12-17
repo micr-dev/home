@@ -70,12 +70,9 @@
 - label: ocs parent uses an animated chevron disclosure icon while child links keep unclipped external arrows
   command: test -f src/components/down-chevron.astro && grep -Fq 'DownChevron' src/components/landing-page.astro && grep -Fq '.nav-group-trigger:hover .down-chevron' src/styles/global.css && grep -Fq 'overflow: visible;' src/styles/global.css
   tags: [implemented]
-- label: the English AI menu links stance to the public AI position page
-  command: grep -Fq '{ label: "stance", href: "https://stance.micr.dev" }' src/data/site.ts
-  tags: [spec, implemented]
-- label: the Spanish IA menu links postura to the public AI position page
-  command: grep -Fq '{ label: "postura", href: "https://stance.micr.dev" }' src/data/site.ts
-  tags: [spec, implemented]
+- label: the English and Spanish AI menus do not link to the AI position page
+  command: "! grep -Fq 'https://stance.micr.dev' src/data/site.ts"
+  tags: [spec, stance-removal, implemented]
 - label: the landing page footer links to the anonymous feedback form as anon feedback
   command: grep -Fq '{ label: "anon feedback", href: "https://www.admonymous.co/microck" }' src/data/site.ts && grep -Fq 'page.socials.map' src/components/landing-page.astro
   tags: [spec, implemented]

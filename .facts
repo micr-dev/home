@@ -76,6 +76,9 @@
 - label: the landing page footer links to the anonymous feedback form as anon feedback
   command: grep -Fq '{ label: "anon feedback", href: "https://www.admonymous.co/microck" }' src/data/site.ts && grep -Fq 'page.socials.map' src/components/landing-page.astro
   tags: [spec, implemented]
+- label: the legacy regular-projects and big-projects paths redirect to projects.micr.dev
+  command: test "$(grep -cE '"source":\s*"/(regular|big)-projects",\s*"destination":\s*"https://projects\.micr\.dev/"' vercel.json)" -eq 2
+  tags: [spec, implemented]
 
 ## llms
 
